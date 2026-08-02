@@ -10,7 +10,7 @@
     <meta property="og:title" content="The Strength Within — A Story for Buki" />
     <meta
       property="og:description"
-      content="A story about friendship, faith and resilience — and one final fight to help Buki heal."
+      content="A story about strength, faith and resilience — and one final fight to help Buki heal."
     />
     <meta property="og:image" content="REPLACE_ME-buki-hero.jpg" />
     <meta property="og:type" content="website" />
@@ -280,11 +280,15 @@
       .hero-photo {
         position: absolute;
         inset: 0;
+        /* the photo fades toward this, so it settles into deep wine, not white */
+        background: var(--wine-deep);
       }
       .hero-photo img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        opacity: 0.68;
+        filter: saturate(0.9);
       }
       .hero-scrim {
         position: absolute;
@@ -451,14 +455,9 @@
 
       .qualities {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 22px 30px;
-        margin-top: 8px;
-      }
-      @media (max-width: 640px) {
-        .qualities {
-          grid-template-columns: 1fr;
-        }
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin: 26px 0 38px;
       }
       .quality {
         display: flex;
@@ -801,10 +800,10 @@
       </div>
       <div class="hero-scrim"></div>
       <div class="hero-inner">
-        <div class="hero-eyebrow">A story about friendship, faith &amp; resilience</div>
+        <div class="hero-eyebrow">A story about strength, faith &amp; resilience</div>
         <h1 class="hero-title">The Strength<br />Within</h1>
         <p class="hero-sub">
-          Sometimes God introduces us to people who quietly redefine what courage looks like.
+          Sometimes God introduces us to people who quietly redefine what strength looks like.
         </p>
         <span class="scroll-cue">Scroll to begin ↓</span>
       </div>
@@ -922,22 +921,18 @@
           <div class="mark"></div>
           <p>Not because they do not feel pain.</p>
         </div>
+
         <div class="quality reveal d1">
           <div class="mark"></div>
           <p>Not because life is easy.</p>
         </div>
-        <div class="quality reveal d2">
-          <div class="mark"></div>
-          <p>But because they refuse to surrender to the limitations others place upon them.</p>
-        </div>
-        <div class="quality reveal d2">
-          <div class="mark"></div>
-          <p>
-            They endure unimaginable pain, recover from one crisis only to face another, and somehow
-            find the strength to keep living, working, dreaming, and hoping.
-          </p>
-        </div>
       </div>
+
+      <p class="story reveal d2">
+        But because they refuse to surrender to the limitations others place upon them. They endure
+        unimaginable pain, recover from one crisis only to face another, and somehow find the
+        strength to keep living, working, dreaming, and hoping.
+      </p>
     </section>
 
     <!-- ============ dark — hiding books ============ -->
@@ -1028,9 +1023,9 @@
     <section id="ch6">
       <div class="eyebrow reveal">Choosing to Fight</div>
       <p class="story reveal d1">
-        Rather than accepting amputation as the only option, her medical team of Vascular Surgeons,
-        Hematologists and Wound Care physicians embarked on an aggressive limb salvage and
-        preservation approach to save her legs.
+        Rather than accepting amputation as the only option, her team of vascular surgeons,
+        haematologists and wound care specialists chose a different path: an aggressive limb salvage
+        approach aimed at preserving both legs.
       </p>
     </section>
 
@@ -1038,10 +1033,10 @@
     <section id="ch7">
       <div class="eyebrow reveal">The Treatment</div>
       <p class="story reveal d1">
-        Since June, she has undergone multiple surgeries involving extensive surgical debridement
-        and the application of regenerative tissue grafts&nbsp;— including Stravix® umbilical cord
-        allograft and Oasis® wound matrix&nbsp;— a series of procedures and surgeries designed to
-        promote tissue regeneration and wound healing.
+        Since June, Buki has undergone multiple surgeries involving extensive debridement and
+        advanced regenerative tissue grafts, including Stravix® umbilical cord allograft and Oasis®
+        wound matrix. Her recovery will require further procedures, specialised wound care,
+        medication and months of rehabilitation.
       </p>
       <p class="story reveal d2">
         Her recovery will require additional procedures, specialized wound care, medications, and
@@ -1158,11 +1153,11 @@
     <!-- ============ CLOSING — verse + thanks ============ -->
     <section id="closing">
       <div>
+        <span class="verse-ref reveal d1">I leave you with the words of Ephesians 3:16: </span>
         <p class="verse reveal">
-          “That He would grant you, according to the riches of His glory, to be strengthened with
-          power through His Spirit in your inner being.”
+         “That He would grant you, according to the riches of His glory, to be strengthened with
+          might through His Spirit in the inner man,”
         </p>
-        <span class="verse-ref reveal d1">Ephesians 3:16</span>
         <p class="thanks reveal d2">
           <strong
             >Thank you for reading, for praying, for giving, and for standing with Buki.</strong
