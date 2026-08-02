@@ -1,0 +1,1403 @@
+<!doctype html>
+<!-- saved from url=(0128)file:///C:/Users/eyinm/AppData/Local/Temp/dd04828a-c472-4c53-821c-6f67f80ec748_the-strength-within-site%20(2).zip.748/index.html -->
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Strength Within — A Story for Buki</title>
+
+    <meta property="og:title" content="The Strength Within — A Story for Buki" />
+    <meta
+      property="og:description"
+      content="A story about friendship, faith and resilience — and one final fight to help Buki heal."
+    />
+    <meta property="og:image" content="REPLACE_ME-buki-hero.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!--
+  ============================================================
+  NOTES FOR THE DEVELOPER
+  ============================================================
+  - This is a single self-contained page (index.html). All copy is
+    final — please do not reword or shorten anything in the
+    <p class="story"> paragraphs; that text has been approved.
+  - EVERY photo on this page is currently a placeholder — six in
+    total. Each is a plain <img> tag with a src like
+    "REPLACE_ME-buki-hero.jpg". To add a real photo: put the image
+    file in the same folder as this HTML file (or in an /images
+    subfolder — just update the src path to match), then change the
+    src to point to it. The gold placeholder panel behind each photo
+    disappears automatically the moment a real image loads — nothing
+    else needs to change.
+      1. REPLACE_ME-buki-hero.jpg      — hero, full-bleed
+      2. REPLACE_ME-babcock-campus.jpg — Chapter One
+      3. REPLACE_ME-tunrayo.jpg        — Chapter Two
+      4. REPLACE_ME-buki-before.jpg    — Chapter Three
+      5. REPLACE_ME-reflection.jpg     — Personal Reflection
+      6. REPLACE_ME-qr-code.png        — For Donation
+    Also update the og:image meta tag near the top of <head> once the
+    hero photo is in place, so link previews (Facebook/WhatsApp) pick
+    up the right image.
+  - The donation figures ($11,000 raised / $31,000 goal) are driven
+    by two JS constants near the bottom of the file (RAISED, GOAL) —
+    update those two numbers only; the bar and both dollar labels
+    recalculate automatically.
+  - No build step, no dependencies to install — it's plain HTML/CSS/JS
+    with one Google Fonts link. Works on any static host, Hostinger
+    included.
+  ============================================================
+-->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com/" />
+    <link href="./The Strength Within — A Story for Buki.html new_files/css2" rel="stylesheet" />
+
+    <style>
+      :root {
+        --cream: #f6efe2;
+        --cream-2: #efe4d0;
+        --wine: #451621;
+        --wine-2: #611e2c;
+        --wine-deep: #2c0d15;
+        --gold: #b6903f;
+        --gold-soft: #d8bd85;
+        --ink: #2c211c;
+        --ink-soft: #6b5c50;
+        --rose: #b97b6a;
+        --line: rgba(44, 33, 28, 0.14);
+
+        --display: 'Fraunces', serif;
+        --body: 'Spectral', serif;
+        --mono: 'Space Mono', monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 18px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      a {
+        color: inherit;
+      }
+      ::selection {
+        background: var(--gold-soft);
+        color: var(--wine-deep);
+      }
+
+      #vine-rail {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 34px;
+        height: 100vh;
+        z-index: 40;
+        pointer-events: none;
+      }
+      #vine-rail svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #vine-path {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 2;
+      }
+      #vine-path-fill {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 2;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 60ms linear;
+      }
+      .vine-bloom {
+        fill: var(--cream);
+        stroke: var(--ink-soft);
+        stroke-width: 1.4;
+        transition: all 0.5s ease;
+        transform-origin: center;
+        transform-box: fill-box;
+      }
+      .vine-bloom.on {
+        fill: var(--gold);
+        stroke: var(--gold);
+        transform: scale(1.35);
+      }
+      @media (max-width: 640px) {
+        #vine-rail {
+          width: 20px;
+        }
+      }
+
+      section {
+        position: relative;
+        padding: min(14vh, 120px) 8vw min(10vh, 90px) 12vw;
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+      @media (max-width: 640px) {
+        section {
+          padding: 70px 7vw 56px 13vw;
+        }
+      }
+
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin: 0 0 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .eyebrow::before {
+        content: '';
+        width: 26px;
+        height: 1px;
+        background: var(--rose);
+        display: inline-block;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal.d1 {
+        transition-delay: 0.08s;
+      }
+      .reveal.d2 {
+        transition-delay: 0.18s;
+      }
+      .reveal.d3 {
+        transition-delay: 0.28s;
+      }
+
+      p.story {
+        font-family: var(--body);
+        font-size: clamp(17px, 2.1vw, 20px);
+        color: var(--ink);
+        max-width: 58ch;
+        margin: 0 0 1.3em;
+      }
+      p.story:last-child {
+        margin-bottom: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        font-weight: 600;
+        margin: 0 0 0.4em;
+        color: var(--wine);
+        letter-spacing: -0.01em;
+      }
+
+      .ph-wrap {
+        position: relative;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .ph-wrap img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+      .ph {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background:
+          repeating-linear-gradient(
+            135deg,
+            rgba(182, 144, 63, 0.1) 0px,
+            rgba(182, 144, 63, 0.1) 2px,
+            transparent 2px,
+            transparent 18px
+          ),
+          linear-gradient(160deg, var(--cream-2), #e3d6bb);
+        border: 1px solid var(--line);
+        text-align: center;
+        padding: 20px;
+      }
+      .ph svg {
+        width: 30px;
+        height: 30px;
+        opacity: 0.55;
+      }
+      .ph span {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        max-width: 220px;
+      }
+
+      #hero {
+        padding: 0;
+        max-width: none;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-end;
+      }
+      .hero-photo {
+        position: absolute;
+        inset: 0;
+      }
+      .hero-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(44, 13, 21, 0.15) 0%,
+          rgba(44, 13, 21, 0.3) 55%,
+          rgba(44, 13, 21, 0.86) 100%
+        );
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        padding: 0 8vw 9vh 12vw;
+        max-width: 760px;
+      }
+      @media (max-width: 640px) {
+        .hero-inner {
+          padding: 0 7vw 12vh 13vw;
+        }
+      }
+      .hero-eyebrow {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        margin-bottom: 18px;
+      }
+      h1.hero-title {
+        color: var(--cream);
+        font-size: clamp(42px, 8vw, 84px);
+        line-height: 0.98;
+        font-weight: 700;
+        margin: 0 0 22px;
+      }
+      p.hero-sub {
+        color: #eadfca;
+        font-family: var(--body);
+        font-style: italic;
+        font-size: clamp(17px, 2.4vw, 21px);
+        max-width: 44ch;
+        margin: 0 0 34px;
+      }
+      .scroll-cue {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        animation: bob 2.2s ease-in-out infinite;
+      }
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(6px);
+        }
+      }
+
+      .dark {
+        background: var(--wine-deep);
+        color: var(--cream);
+      }
+      .dark .eyebrow {
+        color: var(--gold-soft);
+      }
+      .dark .eyebrow::before {
+        background: var(--gold-soft);
+      }
+      .dark p.story {
+        color: #efe3cf;
+      }
+      .pull {
+        font-family: var(--display);
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(24px, 4vw, 40px);
+        line-height: 1.32;
+        max-width: 20ch;
+        color: inherit;
+        margin: 0;
+      }
+      .pull .accent {
+        color: var(--gold-soft);
+        font-style: normal;
+      }
+
+      .band {
+        background: var(--wine);
+        color: var(--cream);
+      }
+      .band .eyebrow {
+        color: var(--gold-soft);
+      }
+      .band .eyebrow::before {
+        background: var(--gold-soft);
+      }
+      .band p.story {
+        color: #f1e6d4;
+      }
+      .band h2 {
+        color: var(--cream);
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: clamp(24px, 5vw, 64px);
+        align-items: center;
+      }
+      .split.reverse {
+        grid-template-columns: 1.15fr 1fr;
+      }
+      .split.reverse .ph-wrap {
+        order: 2;
+      }
+      @media (max-width: 800px) {
+        .split,
+        .split.reverse {
+          grid-template-columns: 1fr;
+        }
+        .split .ph-wrap {
+          order: -1 !important;
+        }
+      }
+      .ph-wrap.portrait {
+        aspect-ratio: 4/5;
+      }
+      .ph-wrap.wide {
+        aspect-ratio: 16/10;
+      }
+
+      .name-tag {
+        font-family: var(--display);
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(28px, 4.6vw, 42px);
+        color: var(--wine);
+        margin: 0 0 6px;
+      }
+      .dark .name-tag,
+      .band .name-tag {
+        color: var(--gold-soft);
+      }
+      .role-line {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+        margin-bottom: 22px;
+      }
+      .band .role-line,
+      .dark .role-line {
+        color: #cbb999;
+      }
+
+      .qualities {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 30px;
+        margin-top: 8px;
+      }
+      @media (max-width: 640px) {
+        .qualities {
+          grid-template-columns: 1fr;
+        }
+      }
+      .quality {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .quality .mark {
+        flex: 0 0 auto;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gold-soft);
+        margin-top: 9px;
+      }
+      .quality p {
+        margin: 0;
+        font-family: var(--body);
+        font-style: italic;
+        font-size: 18px;
+        color: #f1e6d4;
+      }
+
+      .timeline {
+        margin-top: 10px;
+      }
+      .t-row {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 18px;
+        position: relative;
+      }
+      .t-row .rail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .t-row .dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--gold);
+        flex: 0 0 auto;
+        margin-top: 6px;
+      }
+      .t-row .stem {
+        width: 1px;
+        flex: 1;
+        background: var(--line);
+        margin-top: 4px;
+      }
+      .t-row:last-child .stem {
+        display: none;
+      }
+      .t-row .txt {
+        padding-bottom: 26px;
+      }
+      .t-row .txt b {
+        font-family: var(--display);
+        font-size: 19px;
+        color: var(--wine);
+        display: block;
+      }
+      .t-row .txt span {
+        font-family: var(--body);
+        color: var(--ink-soft);
+        font-size: 15.5px;
+      }
+
+      #ask {
+        background: var(--wine);
+        color: var(--cream);
+      }
+      #ask p.story {
+        color: #f1e6d4;
+      }
+      .goal-card {
+        background: rgba(0, 0, 0, 0.16);
+        border: 1px solid rgba(216, 189, 133, 0.35);
+        border-radius: 3px;
+        padding: clamp(24px, 4vw, 44px);
+        margin-top: 34px;
+      }
+      .goal-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .goal-row .label {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+      }
+      .goal-row .num {
+        font-family: var(--display);
+        font-size: clamp(24px, 4vw, 34px);
+        font-weight: 700;
+        color: var(--cream);
+      }
+      .bar-track {
+        width: 100%;
+        height: 10px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+        border-radius: 6px;
+        transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .goal-figures {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 14px;
+        font-family: var(--mono);
+        font-size: 13px;
+        color: #e6d8bd;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 30px;
+        background: var(--gold);
+        color: var(--wine-deep);
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 16px 26px;
+        border-radius: 2px;
+        text-decoration: none;
+        transition:
+          background 0.25s ease,
+          transform 0.25s ease;
+      }
+      .cta:hover {
+        background: var(--gold-soft);
+        transform: translateY(-2px);
+      }
+      .cta:focus-visible {
+        outline: 2px solid var(--cream);
+        outline-offset: 3px;
+      }
+
+      .give-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        margin-top: 36px;
+      }
+      @media (max-width: 760px) {
+        .give-cols {
+          grid-template-columns: 1fr;
+        }
+      }
+      .give-col-title {
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 16px;
+      }
+      .give-card {
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 22px 24px;
+        background: #fffdf8;
+        margin-bottom: 16px;
+      }
+      .give-card .g-eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 8px;
+      }
+      .give-card b {
+        font-family: var(--display);
+        font-size: 19px;
+        color: var(--wine);
+        display: block;
+        margin-bottom: 2px;
+        word-break: break-word;
+      }
+      .give-card .detail {
+        font-family: var(--body);
+        font-size: 15px;
+        color: var(--ink-soft);
+        line-height: 1.5;
+      }
+
+      .qr-wrap {
+        margin-top: 16px;
+        display: flex;
+        gap: 26px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .qr-wrap .ph-wrap {
+        width: 140px;
+        height: 140px;
+        flex: 0 0 auto;
+      }
+      .qr-wrap .qr-note {
+        font-family: var(--body);
+        font-size: 15px;
+        color: var(--ink-soft);
+        max-width: 32ch;
+      }
+
+      #reflect {
+        background: var(--cream-2);
+      }
+
+      #closing {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: var(--wine-deep);
+        color: var(--cream);
+        padding: 110px 8vw 70px;
+      }
+      .verse {
+        font-family: var(--display);
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(24px, 4vw, 36px);
+        line-height: 1.45;
+        max-width: 32ch;
+        margin: 0 auto 26px;
+        color: #f4e9d3;
+      }
+      .verse-ref {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        margin-bottom: 44px;
+        display: block;
+      }
+      .thanks {
+        font-family: var(--body);
+        font-size: 18px;
+        color: #e2d4b8;
+      }
+      .thanks strong {
+        color: var(--cream);
+        font-family: var(--display);
+        font-size: 22px;
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      #vow {
+        background: var(--wine-deep);
+        color: var(--cream);
+        padding-top: 0;
+        text-align: center;
+      }
+      #vow .pull {
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      footer {
+        text-align: center;
+        padding: 26px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: var(--ink-soft);
+        background: var(--wine-deep);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="vine-rail" aria-hidden="true">
+      <svg viewBox="0 0 34 1000" preserveAspectRatio="none">
+        <path
+          id="vine-path"
+          d="M17,0 C 4,120 30,240 17,360 C 4,480 30,600 17,720 C 4,840 30,920 17,1000"
+        ></path>
+        <path
+          id="vine-path-fill"
+          d="M17,0 C 4,120 30,240 17,360 C 4,480 30,600 17,720 C 4,840 30,920 17,1000"
+          style="stroke-dasharray: 1001.39; stroke-dashoffset: 1001.39"
+        ></path>
+        <circle r="5" class="vine-bloom" cx="13.25090503692627" cy="78.7448959350586"></circle>
+        <circle r="5" class="vine-bloom" cx="18.502735137939453" cy="208.45620727539062"></circle>
+        <circle r="5" class="vine-bloom" cx="20.721040725708008" cy="276.04443359375"></circle>
+        <circle r="5" class="vine-bloom" cx="20.14922523498535" cy="316.30889892578125"></circle>
+        <circle r="5" class="vine-bloom" cx="15.90692138671875" cy="371.0964660644531"></circle>
+        <circle r="5" class="vine-bloom" cx="13.580238342285156" cy="411.7401123046875"></circle>
+        <circle r="5" class="vine-bloom" cx="13.594902038574219" cy="463.0735778808594"></circle>
+        <circle r="5" class="vine-bloom" cx="16.056917190551758" cy="522.415283203125"></circle>
+        <circle r="5" class="vine-bloom" cx="18.616962432861328" cy="570.7736206054688"></circle>
+        <circle r="5" class="vine-bloom" cx="20.69835662841797" cy="633.6038208007812"></circle>
+        <circle r="5" class="vine-bloom" cx="20.437129974365234" cy="667.6375732421875"></circle>
+        <circle r="5" class="vine-bloom" cx="14.534648895263672" cy="748.9336547851562"></circle>
+        <circle r="5" class="vine-bloom" cx="14.082165718078613" cy="827.4761352539062"></circle>
+        <circle r="5" class="vine-bloom" cx="17.927879333496094" cy="887.8574829101562"></circle>
+        <circle r="5" class="vine-bloom" cx="20.748279571533203" cy="950.8783569335938"></circle>
+        <circle r="5" class="vine-bloom" cx="18.616859436035156" cy="988.4231567382812"></circle>
+      </svg>
+    </div>
+
+    <!-- ============ HERO ============ -->
+    <section id="hero">
+      <div class="hero-photo ph-wrap">
+        <img
+          src="https://res.cloudinary.com/dshfmegep/image/upload/v1785698672/smiling_Buki_eoaesc.jpg"
+          alt="Buki, warm and smiling"
+          onerror="
+            this.style.display = 'none';
+            this.nextElementSibling.style.display = 'flex';
+          "
+        />
+        <div class="ph" style="display: none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="3" y="6" width="18" height="14" rx="2"></rect>
+            <circle cx="12" cy="13" r="3.5"></circle>
+            <path d="M8 6l1.5-2.5h5L16 6"></path>
+          </svg>
+          <span>Full-bleed photo — Buki, warm &amp; smiling<br />file: buki-hero.jpg</span>
+        </div>
+      </div>
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <div class="hero-eyebrow">A story about friendship, faith &amp; resilience</div>
+        <h1 class="hero-title">The Strength<br />Within</h1>
+        <p class="hero-sub">
+          Sometimes God introduces us to people who quietly redefine what courage looks like.
+        </p>
+        <span class="scroll-cue">Scroll to begin ↓</span>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER ONE ============ -->
+    <section id="ch1">
+      <div class="eyebrow reveal">Chapter One</div>
+      <h2 class="reveal d1" style="font-size: clamp(28px, 4vw, 40px); max-width: 16ch">
+        A Beginning I Didn't Choose
+      </h2>
+      <p class="story reveal d2">
+        Twenty-three years ago, I was a bright, wide-eyed young girl with dreams bigger than my
+        circumstances. After being “JAMBed by JAMB” and watching my plans to study outside Nigeria
+        fall through, I reluctantly accepted the idea of attending Babcock University after spending
+        three years at home.
+      </p>
+      <p class="story reveal d3">
+        Looking back now, I realize God was orchestrating something far greater than I could have
+        imagined. Again and again, He would bring people into my life who would forever change how I
+        viewed strength, resilience, and faith.
+      </p>
+
+      <div class="ph-wrap wide reveal d3" style="margin-top: 34px">
+        <img
+          src="https://res.cloudinary.com/dshfmegep/image/upload/v1785698674/Babacock_University_v1_kxryuz.png"
+          alt="Babcock University campus"
+          onerror="
+            this.style.display = 'none';
+            this.nextElementSibling.style.display = 'flex';
+          "
+        />
+        <div class="ph" style="display: none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="3" y="6" width="18" height="14" rx="2"></rect>
+            <circle cx="12" cy="13" r="3.5"></circle>
+            <path d="M8 6l1.5-2.5h5L16 6"></path>
+          </svg>
+          <span>Photo — Babcock University campus<br />file: babcock-campus.jpg</span>
+        </div>
+      </div>
+
+      <p class="story reveal d3" style="margin-top: 30px">
+        A community who are often misunderstood. A community the world has repeatedly told, “This is
+        as far as you can go.” Yet, over the years, I have watched them defy every limitation placed
+        before them.
+      </p>
+    </section>
+
+    <!-- ============ CHAPTER TWO — Tunrayo ============ -->
+    <section id="ch2">
+      <div class="split">
+        <div>
+          <div class="eyebrow reveal">Chapter Two</div>
+          <p class="name-tag reveal d1">Tunrayo</p>
+          <div class="role-line reveal d1">
+            My roommate. My first encounter with this community.
+          </div>
+          <p class="story reveal d2">
+            She was energetic, full of life, endlessly cheerful, and someone I immediately became
+            close to. Then I began to notice that every now and then she would become critically
+            ill, enduring pain so severe that words of comfort were powerless. The only relief came
+            through pain medication she had learned to administer herself, a skill she had mastered
+            through years of living with sickle cell anaemia.
+          </p>
+        </div>
+        <div class="ph-wrap portrait reveal d1">
+          <img
+            src="https://res.cloudinary.com/dshfmegep/image/upload/v1785698679/Placeholder_for_Tunrayo_dodwe3.png"
+            alt="Tunrayo"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+          />
+          <div class="ph" style="display: none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <rect x="3" y="6" width="18" height="14" rx="2"></rect>
+              <circle cx="12" cy="13" r="3.5"></circle>
+            </svg>
+            <span>Portrait — Tunrayo, university years<br />file: tunrayo.jpg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ genotypes / witnessing courage ============ -->
+    <section id="ch2b">
+      <div class="eyebrow reveal">A Community the World Misjudges</div>
+      <p class="story reveal d1">
+        Until then, I honestly thought the only genotypes were AA and AS. Through Tunrayo and my own
+        curiosity, I began to understand the realities of sickle cell disease and the different
+        genotypes, including AC, SS, and SC.
+      </p>
+      <p
+        class="story reveal d2"
+        style="font-family: var(--display); font-style: italic; font-size: 26px; color: var(--wine)"
+      >
+        More importantly, I began to witness extraordinary courage.
+      </p>
+    </section>
+
+    <!-- ============ what stood out — qualities ============ -->
+    <section class="band" id="ch3">
+      <div class="eyebrow reveal">What Stood Out, Always</div>
+      <h2 class="reveal d1" style="max-width: 18ch">
+        One thing has remained constant: their strength.
+      </h2>
+      <p class="story reveal d2">
+        Over the years, God has given me a front-row seat to the lives of several sickle cell
+        warriors.
+      </p>
+      <div class="qualities">
+        <div class="quality reveal d1">
+          <div class="mark"></div>
+          <p>Not because they do not feel pain.</p>
+        </div>
+        <div class="quality reveal d1">
+          <div class="mark"></div>
+          <p>Not because life is easy.</p>
+        </div>
+        <div class="quality reveal d2">
+          <div class="mark"></div>
+          <p>But because they refuse to surrender to the limitations others place upon them.</p>
+        </div>
+        <div class="quality reveal d2">
+          <div class="mark"></div>
+          <p>
+            They endure unimaginable pain, recover from one crisis only to face another, and somehow
+            find the strength to keep living, working, dreaming, and hoping.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ dark — hiding books ============ -->
+    <section class="dark" id="ch3b">
+      <div class="eyebrow reveal">A Small, Stubborn Act of Hope</div>
+      <p class="pull reveal d1">
+        I still remember hiding Tunrayo's books because she insisted on studying even during painful
+        crises.
+      </p>
+    </section>
+
+    <!-- ============ dark — loss of Tunrayo ============ -->
+    <section class="dark" id="ch3c">
+      <div class="eyebrow reveal">In Memory</div>
+      <p class="pull reveal d1">Sadly, we lost her in her final year at university,</p>
+      <p class="pull reveal d2" style="margin-top: 14px">
+        but not before I had witnessed a life that demonstrated
+        <span class="accent">remarkable courage</span> and quiet resilience.
+      </p>
+    </section>
+
+    <!-- ============ CHAPTER THREE — Buki reconnection ============ -->
+    <section id="ch4">
+      <div class="split reverse">
+        <div>
+          <div class="eyebrow reveal">Chapter Three</div>
+          <p class="name-tag reveal d1">Buki Cecilia Whitney</p>
+          <div class="role-line reveal d1">née Sogbuyi · my secondary school classmate</div>
+          <p class="story reveal d2">
+            Years later, life introduced me to another remarkable woman living with sickle cell.
+            This time, it was someone I had known for years, my secondary school classmate, Buki
+            Cecilia Whitney (née Sogbuyi). We quickly rekindled our friendship, and interestingly,
+            when we first started talking again, I had no idea she, too, was living with sickle cell
+            anaemia.
+          </p>
+        </div>
+        <div class="ph-wrap portrait reveal d1">
+          <img
+            src="https://res.cloudinary.com/dshfmegep/image/upload/v1785698671/PHOTO-2026-07-30-04-00-32_k0vk8z.jpg"
+            alt="Buki Cecilia Whitney"
+          />
+          <div class="ph" style="display: none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <rect x="3" y="6" width="18" height="14" rx="2"></rect>
+              <circle cx="12" cy="13" r="3.5"></circle>
+            </svg>
+            <span>Portrait — Buki, before this illness worsened<br />file: buki-before.jpg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AVN / funds raised / grace ============ -->
+    <section id="ch4b">
+      <div class="eyebrow reveal">Three Years Later</div>
+      <p class="story reveal d1">
+        Buki developed avascular necrosis (AVN) and underwent Total hip replacement surgery. Through
+        the generosity of classmates, family, and friends, funds were raised to make that surgery
+        and her recovery possible.
+      </p>
+      <p class="story reveal d2">
+        Since then, I have watched her face one health challenge after another with incredible
+        grace. Not because healing has always come quickly, but because her strength within has
+        never diminished.
+      </p>
+    </section>
+
+    <!-- ============ Today's crisis ============ -->
+    <section class="band" id="ch5">
+      <div class="eyebrow reveal">Chapter Four — Today</div>
+      <h2 class="reveal d1" style="max-width: 18ch">Her Greatest Challenge Yet</h2>
+      <p class="story reveal d2">
+        For nearly eight years, she has battled chronic leg ulcers that have refused to heal despite
+        multiple surgeries and countless treatments. As her condition worsened, she became unable to
+        maintain steady employment.
+      </p>
+      <p class="story reveal d2">
+        A few months ago, some physicians believed amputation may likely become necessary because
+        the wounds had refused to heal despite years of treatment.
+      </p>
+      <p class="story reveal d3" style="font-style: italic; color: var(--gold-soft)">
+        But if you know Buki, you know she is a fighter. She has chosen to believe there is still
+        hope.
+      </p>
+    </section>
+
+    <!-- ============ Limb salvage team ============ -->
+    <section id="ch6">
+      <div class="eyebrow reveal">Choosing to Fight</div>
+      <p class="story reveal d1">
+        Rather than accepting amputation as the only option, her medical team of Vascular Surgeons,
+        Hematologists and Wound Care physicians embarked on an aggressive limb salvage and
+        preservation approach to save her legs.
+      </p>
+    </section>
+
+    <!-- ============ Since June / grafts / cost ============ -->
+    <section id="ch7">
+      <div class="eyebrow reveal">The Treatment</div>
+      <p class="story reveal d1">
+        Since June, she has undergone multiple surgeries involving extensive surgical debridement
+        and the application of regenerative tissue grafts&nbsp;— including Stravix® umbilical cord
+        allograft and Oasis® wound matrix&nbsp;— a series of procedures and surgeries designed to
+        promote tissue regeneration and wound healing.
+      </p>
+      <p class="story reveal d2">
+        Her recovery will require additional procedures, specialized wound care, medications, and
+        months of rehabilitation. The cost of surgeries, specialized wound care, medications, and
+        ongoing treatment is expected to exceed <strong>$31,000</strong>.
+      </p>
+      <div class="timeline reveal d3" style="margin-top: 38px">
+        <div class="t-row">
+          <div class="rail">
+            <div class="dot"></div>
+            <div class="stem"></div>
+          </div>
+          <div class="txt">
+            <b>Since June</b
+            ><span>Multiple surgeries — surgical debridement &amp; regenerative tissue grafts</span>
+          </div>
+        </div>
+        <div class="t-row">
+          <div class="rail">
+            <div class="dot"></div>
+            <div class="stem"></div>
+          </div>
+          <div class="txt">
+            <b>Ongoing</b
+            ><span>Stravix® umbilical cord allograft &amp; Oasis® wound matrix procedures</span>
+          </div>
+        </div>
+        <div class="t-row">
+          <div class="rail"><div class="dot"></div></div>
+          <div class="txt">
+            <b>Ahead</b
+            ><span
+              >Additional procedures, specialized wound care, and months of rehabilitation</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE ASK ============ -->
+    <section id="ask">
+      <div class="eyebrow reveal">You Can Be Part of Her Story</div>
+      <p class="story reveal d1">
+        By God's grace, our QC Alumni family and Buki's close friends and family have raised over
+        <strong>$11,000</strong> so far. We are deeply grateful — but we still need approximately
+        <strong>$20,000</strong> to give Buki the opportunity to continue this fight and give these
+        treatments every chance to succeed.
+      </p>
+      <p class="story reveal d2">
+        If my story has touched you, I ask that you consider supporting Buki. Every contribution, no
+        matter the amount, brings her one step closer to healing. If you are unable to give, sharing
+        this appeal with someone who can is equally meaningful.
+      </p>
+
+      <div class="goal-card reveal d3">
+        <div class="goal-row">
+          <span class="label">Goal</span>
+          <span class="num" id="goal-figure">$31,000</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+        <div class="goal-figures">
+          <span id="raised-figure"></span>
+          <span id="needed-figure"></span>
+        </div>
+        <a
+          class="cta"
+          href="file:///C:/Users/eyinm/AppData/Local/Temp/dd04828a-c472-4c53-821c-6f67f80ec748_the-strength-within-site%20(2).zip.748/index.html#give"
+        >
+          Give now
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ REFLECTION ============ -->
+    <section id="reflect">
+      <div class="split">
+        <div>
+          <div class="eyebrow reveal">A Personal Reflection</div>
+          <p class="story reveal d1">
+            As I write this, I am reminded of a health crisis I experienced in 2023 that forever
+            changed my understanding of the strength of the inner man. It reminded me how fragile
+            our physical bodies can be, yet how powerfully God can sustain us from within.
+          </p>
+          <p class="story reveal d2" style="font-style: italic; color: var(--wine)">
+            Perhaps that is why I have always been in awe of every sickle cell warrior I have known.
+            Their strength has never simply been physical. It has always come from somewhere much
+            deeper.
+          </p>
+        </div>
+        <div class="ph-wrap wide reveal d1">
+          <img
+            src="https://res.cloudinary.com/dshfmegep/image/upload/v1785698675/Reflective_Image_gyms21.png"
+            alt="A quiet, reflective coastal view"
+          />
+          <div class="ph" style="display: none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path
+                d="M12 3v6M12 21v-6M4.2 4.2l4.2 4.2M15.6 15.6l4.2 4.2M2 12h6M16 12h6M4.2 19.8l4.2-4.2M15.6 8.4l4.2-4.2"
+              ></path>
+            </svg>
+            <span>A quiet, reflective image<br />file: reflection.jpg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLOSING — verse + thanks ============ -->
+    <section id="closing">
+      <div>
+        <p class="verse reveal">
+          “That He would grant you, according to the riches of His glory, to be strengthened with
+          power through His Spirit in your inner being.”
+        </p>
+        <span class="verse-ref reveal d1">Ephesians 3:16</span>
+        <p class="thanks reveal d2">
+          <strong
+            >Thank you for reading, for praying, for giving, and for standing with Buki.</strong
+          >
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ dark pull-quote — not out of pity ============ -->
+    <section class="dark" id="vow">
+      <p class="pull reveal d1">
+        If you've walked this journey with me, then you already understand why I'm asking.
+      </p>
+      <p class="pull reveal d2" style="margin-top: 18px">
+        Not out of pity.<br />But because <span class="accent">hope deserves every chance.</span>
+      </p>
+    </section>
+
+    <!-- ============ FOR DONATION ============ -->
+    <section id="give">
+      <div class="eyebrow reveal">For Donation</div>
+      <h2 class="reveal d1" style="max-width: 16ch">
+        Simple. Direct. However you're able to give.
+      </h2>
+
+      <div class="give-cols reveal d2">
+        <div>
+          <div class="give-col-title">For friends &amp; family outside Nigeria</div>
+          <div class="give-card">
+            <div class="g-eyebrow">GoFundMe</div>
+            <b
+              ><a href="https://gofund.me/2709dee54" target="_blank" rel="noopener"
+                >gofund.me/2709dee54</a
+              ></b
+            >
+          </div>
+          <div class="give-card">
+            <div class="g-eyebrow">Cash App</div>
+            <b>$afrikim</b>
+          </div>
+          <div class="give-card">
+            <div class="g-eyebrow">Venmo</div>
+            <b>$afrikimS</b>
+          </div>
+          <div class="give-card">
+            <div class="g-eyebrow">PayPal</div>
+            <b>progeny10@gmail.com</b>
+          </div>
+        </div>
+        <div>
+          <div class="give-col-title">For those in Nigeria</div>
+          <div class="give-card">
+            <div class="g-eyebrow">Bank Transfer</div>
+            <b>Wema Bank</b>
+            <div class="detail">
+              Account Name: Bukola Cecilia Whitney<br />Account Number: 0434877739
+            </div>
+          </div>
+
+          <div class="qr-wrap">
+            <div class="ph-wrap">
+              <img
+                src="https://res.cloudinary.com/dshfmegep/image/upload/v1785700039/qrcode_380682598_db19e14be46035b279c93c92fb82442a_mbh4js.png"
+                alt="Scan to donate"
+              />
+              <div class="ph" style="display: none">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                  <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h.01M14 18h.01"></path>
+                </svg>
+                <span>QR CODE — LINKING TO GOFUNDME<br />file: qr-code.png</span>
+              </div>
+            </div>
+            <p class="qr-note">Scan to give directly from your phone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      The Strength Within — A story shared with love, on behalf of Buki Cecilia Whitney
+    </footer>
+
+    <script>
+      const revealEls = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.16, rootMargin: '0px 0px -8% 0px' }
+      );
+      revealEls.forEach((el) => io.observe(el));
+
+      // ---- donation bar (edit RAISED / GOAL only) ----
+      const GOAL = 31000,
+        RAISED = 11000;
+      const barFill = document.getElementById('bar-fill');
+      const raisedFigure = document.getElementById('raised-figure');
+      const neededFigure = document.getElementById('needed-figure');
+      document.getElementById('goal-figure').textContent = '$' + GOAL.toLocaleString();
+      let barDone = false;
+      const goalCard = document.querySelector('.goal-card');
+      if (goalCard) {
+        const barIo = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting && !barDone) {
+                barDone = true;
+                const pct = Math.min(100, Math.round((RAISED / GOAL) * 100));
+                barFill.style.width = pct + '%';
+                const dur = 1200,
+                  start = performance.now();
+                function step(t) {
+                  const p = Math.min(1, (t - start) / dur);
+                  const eased = 1 - Math.pow(1 - p, 3);
+                  raisedFigure.textContent =
+                    '$' + Math.round(RAISED * eased).toLocaleString() + ' raised';
+                  if (p < 1) requestAnimationFrame(step);
+                  else {
+                    raisedFigure.textContent = '$' + RAISED.toLocaleString() + ' raised';
+                    neededFigure.textContent =
+                      '$' + (GOAL - RAISED).toLocaleString() + ' still needed';
+                  }
+                }
+                requestAnimationFrame(step);
+                barIo.unobserve(goalCard);
+              }
+            });
+          },
+          { threshold: 0.4 }
+        );
+        barIo.observe(goalCard);
+      }
+
+      // ---- vine rail scroll progress + blooms ----
+      const fillPath = document.getElementById('vine-path-fill');
+      const railSvg = document.querySelector('#vine-rail svg');
+      const len = fillPath.getTotalLength();
+      fillPath.style.strokeDasharray = len;
+      fillPath.style.strokeDashoffset = len;
+
+      const chapterIds = [
+        'ch1',
+        'ch2',
+        'ch2b',
+        'ch3',
+        'ch3b',
+        'ch3c',
+        'ch4',
+        'ch4b',
+        'ch5',
+        'ch6',
+        'ch7',
+        'ask',
+        'reflect',
+        'closing',
+        'vow',
+        'give',
+      ];
+      const blooms = [];
+      chapterIds.forEach(() => {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('r', '5');
+        c.classList.add('vine-bloom');
+        railSvg.appendChild(c);
+        blooms.push({ el: c });
+      });
+
+      function placeBlooms() {
+        const docH = document.documentElement.scrollHeight;
+        const viewBoxH = 1000;
+        chapterIds.forEach((id, i) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const top = rect.top + window.scrollY;
+          const frac = top / (docH - window.innerHeight);
+          const y = Math.max(6, Math.min(994, frac * viewBoxH));
+          const pt = fillPath.getPointAtLength(Math.min(len, Math.max(0, (y / viewBoxH) * len)));
+          blooms[i].el.setAttribute('cx', pt.x);
+          blooms[i].el.setAttribute('cy', pt.y);
+          blooms[i].y = y;
+        });
+      }
+
+      function updateVine() {
+        const scrollTop = window.scrollY;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const frac = docH > 0 ? Math.min(1, Math.max(0, scrollTop / docH)) : 0;
+        fillPath.style.strokeDashoffset = String(len * (1 - frac));
+        const viewBoxH = 1000;
+        const scrolledY = frac * viewBoxH;
+        blooms.forEach((b) => {
+          if (b.y !== undefined && scrolledY >= b.y - 40) {
+            b.el.classList.add('on');
+          } else {
+            b.el.classList.remove('on');
+          }
+        });
+      }
+
+      /* Photo placeholders: show the gold panel only while an image is missing
+         or failed. Runs for every .ph-wrap, so swapping a src is all it takes. */
+      document.querySelectorAll('.ph-wrap').forEach((wrap) => {
+        const img = wrap.querySelector('img');
+        const ph = wrap.querySelector('.ph');
+        if (!img || !ph) return;
+
+        const sync = () => {
+          const ok = img.getAttribute('src') && img.complete && img.naturalWidth > 0;
+          img.style.display = ok ? 'block' : 'none';
+          ph.style.display = ok ? 'none' : 'flex';
+        };
+
+        img.addEventListener('load', sync);
+        img.addEventListener('error', sync);
+        if (img.complete) sync();
+      });
+
+      window.addEventListener('load', () => {
+        placeBlooms();
+        updateVine();
+      });
+      window.addEventListener('resize', placeBlooms);
+      window.addEventListener('scroll', updateVine, { passive: true });
+    </script>
+  </body>
+</html>
